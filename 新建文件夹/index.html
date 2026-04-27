@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日祝福</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <aside class="editor-panel">
+    <h3>祝福页编辑器</h3>
+    <label>名字</label>
+    <input id="editorNameInput" type="text" placeholder="例如：邵雅文" />
+    <label>数字</label>
+    <input id="editorNumberInput" type="text" placeholder="例如：7" />
+    <label>结尾文字</label>
+    <input id="editorFinalTextInput" type="text" placeholder="例如：生日快乐" />
+    <label>背景音乐 URL</label>
+    <input id="editorMusicUrlInput" type="text" placeholder="https://..." />
+    <label>公开访问地址（部署后填写）</label>
+    <input id="publicBaseUrlInput" type="text" placeholder="https://your-project.vercel.app" />
+    <label>或上传背景音乐</label>
+    <input id="editorMusicFileInput" type="file" accept="audio/*" />
+    <label>上传照片墙图片（4张）</label>
+    <input id="editorImagesInput" type="file" accept="image/*" multiple />
+    <label>上传蛋糕漂浮卡片图片（最多8张）</label>
+    <input id="editorCakeImagesInput" type="file" accept="image/*" multiple />
+    <div class="editor-row">
+      <button id="previewBtn" type="button">刷新预览</button>
+      <button id="shareBtn" type="button" class="share-btn">生成二维码</button>
+    </div>
+    <button id="downloadQrBtn" type="button" class="download-qr-btn">下载二维码</button>
+    <div class="qr-wrap">
+      <canvas id="qrCanvas" width="190" height="190"></canvas>
+      <p id="qrHint">点击“生成二维码”，其他人扫码即可打开。</p>
+    </div>
+  </aside>
+
+  <main class="app">
+    <section id="loginScene" class="scene scene-login active">
+      <div class="login-card">
+        <h1>生日快乐</h1>
+        <input id="nameInput" type="text" maxlength="20" placeholder="请输入你真实的名字" />
+        <div class="plus"></div>
+        <input id="numberInput" type="text" maxlength="10" placeholder="请输入你喜欢的数字" />
+        <button id="enterBtn" type="button">进入</button>
+        <p id="loginError" class="login-error"></p>
+      </div>
+    </section>
+
+    <section id="introScene" class="scene theme-blue">
+      <canvas id="introCanvas" class="scene-canvas"></canvas>
+    </section>
+
+    <section id="cakeScene" class="scene theme-blue">
+      <div class="cake-wrap">
+        <div class="cake-candle"></div>
+        <div class="cake-flame"></div>
+        <div id="cakeTitle" class="cake-title"></div>
+      </div>
+      <div id="floatingCards" class="floating-cards"></div>
+    </section>
+
+    <section id="finalScene" class="scene theme-dark">
+      <canvas id="fireworkCanvas" class="scene-canvas"></canvas>
+      <canvas id="finalTextCanvas" class="scene-canvas"></canvas>
+    </section>
+
+    <button id="restartBtn" class="restart-btn" type="button">刷新</button>
+    <button id="musicToggleBtn" class="music-btn" type="button">音乐</button>
+    <audio id="bgMusic" loop></audio>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
